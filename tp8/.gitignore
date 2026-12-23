@@ -1,0 +1,4 @@
+local_outputs/
+pipeline.yaml
+journal.txt
+__pycache__/

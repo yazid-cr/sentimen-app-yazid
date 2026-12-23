@@ -1,0 +1,291 @@
+text,label
+La livraison est très agréable.,positif
+"L'application est inacceptable, je recommande.",negatif
+L'hôtel ne m'a ni plu ni déplu.,neutre
+Le film est très agréable mais est très lent.,neutre
+L'hôtel est très lent mais est parfait malgré quelques détails.,neutre
+"L'hôtel est moyen, à voir avec le temps.",neutre
+Le livre est impeccable mais est décevant malgré quelques détails.,neutre
+"Le produit ne fonctionne pas bien, merci à l'équipe.",negatif
+"Le produit tient ses promesses sans surprise, je recommande.",neutre
+La livraison dépasse mes attentes.,positif
+Le restaurant est décevant mais est parfait malgré quelques détails.,neutre
+Le livre est correct sans plus malgré quelques détails.,neutre
+Le film est impeccable.,positif
+Le café est très lent pour le prix.,negatif
+La livraison est moyen.,neutre
+Le support est impeccable.,positif
+"La livraison est inacceptable mais est impeccable, à voir avec le temps.",neutre
+"Le restaurant tient ses promesses sans surprise, je recommande.",neutre
+"Le restaurant est parfait, je recommande.",positif
+La livraison m'a beaucoup déçu malgré quelques détails.,negatif
+"L'application est dans la moyenne, je recommande.",neutre
+"Le film est parfait, je ne reviendrai pas.",positif
+"L'hôtel bugue sans arrêt, je recommande.",negatif
+"Le service est correct sans plus, je recommande.",neutre
+"Le restaurant est très agréable mais m'a beaucoup déçu, à voir avec le temps.",neutre
+"Le restaurant est de mauvaise qualité, je recommande.",negatif
+"Le livre tient ses promesses sans surprise, je recommande.",neutre
+"Le produit m'a beaucoup plu, je recommande.",positif
+"Le support m'a beaucoup déçu, merci à l'équipe.",negatif
+"Le film est moyen, je ne reviendrai pas.",neutre
+Le produit est impeccable malgré quelques détails.,positif
+Le service est inacceptable mais est très agréable pour le prix.,neutre
+Le film est correct sans plus malgré quelques détails.,neutre
+"Le film est rapide et fiable, à voir avec le temps.",positif
+"L'hôtel bugue sans arrêt, je ne reviendrai pas.",negatif
+"Le service est correct sans plus, merci à l'équipe.",neutre
+L'hôtel est parfait mais ne fonctionne pas bien pour le prix.,neutre
+"La livraison est de mauvaise qualité, je ne reviendrai pas.",negatif
+"Le service tient ses promesses sans surprise, merci à l'équipe.",neutre
+L'hôtel est excellent mais bugue sans arrêt pour le prix.,neutre
+Le support m'a beaucoup déçu pour le prix.,negatif
+"L'application tient ses promesses sans surprise, je recommande.",neutre
+Le produit m'a beaucoup plu malgré quelques détails.,positif
+Le service est décevant malgré quelques détails.,negatif
+"La livraison tient ses promesses sans surprise, je ne reviendrai pas.",neutre
+L'application m'a beaucoup plu mais est décevant.,neutre
+"La livraison est décevant, merci à l'équipe.",negatif
+L'hôtel est moyen pour le prix.,neutre
+"Le produit m'a beaucoup plu, merci à l'équipe.",positif
+"Le produit m'a beaucoup déçu, je ne reviendrai pas.",negatif
+"Le film ne m'a ni plu ni déplu, je recommande.",neutre
+"L'application est parfait, merci à l'équipe.",positif
+"Le restaurant est de mauvaise qualité, à voir avec le temps.",negatif
+"La livraison est moyen, je recommande.",neutre
+"La livraison m'a beaucoup plu mais est très lent, je ne reviendrai pas.",neutre
+"Le café est inacceptable mais est parfait, je recommande.",neutre
+Le service m'a beaucoup plu pour le prix.,positif
+"L'application est très lent, je ne reviendrai pas.",negatif
+"L'hôtel ne m'a ni plu ni déplu, je recommande.",neutre
+"Le café est rapide et fiable mais bugue sans arrêt, à voir avec le temps.",neutre
+"Le film est inacceptable mais est rapide et fiable, je recommande.",neutre
+"Le restaurant est dans la moyenne, à voir avec le temps.",neutre
+Le livre est parfait pour le prix.,positif
+La livraison ne fonctionne pas bien.,negatif
+L'application est rapide et fiable malgré quelques détails.,positif
+"Le produit bugue sans arrêt, je ne reviendrai pas.",negatif
+"La livraison ne m'a ni plu ni déplu, à voir avec le temps.",neutre
+La livraison m'a beaucoup plu.,positif
+Le service bugue sans arrêt.,negatif
+"Le livre est rapide et fiable mais est décevant, à voir avec le temps.",neutre
+"Le produit est de mauvaise qualité mais dépasse mes attentes, à voir avec le temps.",neutre
+"Le livre est dans la moyenne, je ne reviendrai pas.",neutre
+"L'hôtel est très agréable, merci à l'équipe.",positif
+"L'application est décevant mais m'a beaucoup plu, je ne reviendrai pas.",neutre
+L'hôtel tient ses promesses sans surprise.,neutre
+Le service m'a beaucoup plu.,positif
+"L'hôtel m'a beaucoup déçu mais est excellent, je recommande.",neutre
+Le produit ne m'a ni plu ni déplu.,neutre
+"La livraison est rapide et fiable, merci à l'équipe.",positif
+La livraison m'a beaucoup déçu mais est excellent malgré quelques détails.,neutre
+Le café est dans la moyenne.,neutre
+Le café dépasse mes attentes malgré quelques détails.,positif
+"L'application est très lent, merci à l'équipe.",negatif
+"Le support est moyen, à voir avec le temps.",neutre
+"Le support est impeccable, à voir avec le temps.",positif
+La livraison m'a beaucoup déçu.,negatif
+La livraison ne m'a ni plu ni déplu.,neutre
+L'application dépasse mes attentes mais est décevant malgré quelques détails.,neutre
+"L'application est de mauvaise qualité mais est impeccable, je ne reviendrai pas.",neutre
+"L'hôtel tient ses promesses sans surprise, merci à l'équipe.",neutre
+Le café est excellent pour le prix.,positif
+"L'hôtel est décevant, je ne reviendrai pas.",negatif
+"Le produit est correct sans plus, je ne reviendrai pas.",neutre
+"La livraison dépasse mes attentes, merci à l'équipe.",positif
+Le support ne fonctionne pas bien mais est très agréable malgré quelques détails.,neutre
+Le support est dans la moyenne malgré quelques détails.,neutre
+Le support est parfait mais est de mauvaise qualité pour le prix.,neutre
+Le support bugue sans arrêt mais est très agréable.,neutre
+"Le support est dans la moyenne, je recommande.",neutre
+"L'hôtel est excellent, merci à l'équipe.",positif
+La livraison est inacceptable.,negatif
+Le produit est correct sans plus malgré quelques détails.,neutre
+Le restaurant est rapide et fiable malgré quelques détails.,positif
+Le produit bugue sans arrêt.,negatif
+"Le service est moyen, je ne reviendrai pas.",neutre
+"L'application est impeccable mais m'a beaucoup déçu, merci à l'équipe.",neutre
+Le film est très lent malgré quelques détails.,negatif
+Le produit est moyen pour le prix.,neutre
+Le film dépasse mes attentes mais bugue sans arrêt.,neutre
+Le film est inacceptable pour le prix.,negatif
+"L'application est moyen, je ne reviendrai pas.",neutre
+"La livraison est impeccable, à voir avec le temps.",positif
+"Le livre est de mauvaise qualité mais dépasse mes attentes, je recommande.",neutre
+Le support est moyen pour le prix.,neutre
+L'application est rapide et fiable.,positif
+"Le restaurant bugue sans arrêt, je ne reviendrai pas.",negatif
+"Le support ne m'a ni plu ni déplu, je ne reviendrai pas.",neutre
+"Le film m'a beaucoup plu, merci à l'équipe.",positif
+Le restaurant ne fonctionne pas bien mais est très agréable.,neutre
+"Le café est correct sans plus, je ne reviendrai pas.",neutre
+La livraison est parfait malgré quelques détails.,positif
+"Le restaurant m'a beaucoup déçu, à voir avec le temps.",negatif
+"L'application est rapide et fiable mais est décevant, je ne reviendrai pas.",neutre
+L'hôtel est inacceptable pour le prix.,negatif
+"L'application est dans la moyenne, je ne reviendrai pas.",neutre
+"La livraison m'a beaucoup plu, merci à l'équipe.",positif
+"Le restaurant est inacceptable, merci à l'équipe.",negatif
+Le support tient ses promesses sans surprise malgré quelques détails.,neutre
+"Le film dépasse mes attentes, je ne reviendrai pas.",positif
+"L'hôtel est inacceptable mais est rapide et fiable, je recommande.",neutre
+Le produit ne m'a ni plu ni déplu malgré quelques détails.,neutre
+"Le support est excellent, à voir avec le temps.",positif
+"Le support bugue sans arrêt mais m'a beaucoup plu, je ne reviendrai pas.",neutre
+"Le café tient ses promesses sans surprise, merci à l'équipe.",neutre
+"Le livre est très agréable, à voir avec le temps.",positif
+"L'hôtel bugue sans arrêt, à voir avec le temps.",negatif
+"Le produit est correct sans plus, merci à l'équipe.",neutre
+Le support m'a beaucoup plu malgré quelques détails.,positif
+Le restaurant bugue sans arrêt.,negatif
+"L'application tient ses promesses sans surprise, merci à l'équipe.",neutre
+L'application est excellent mais est décevant pour le prix.,neutre
+"L'application bugue sans arrêt, à voir avec le temps.",negatif
+"La livraison est dans la moyenne, à voir avec le temps.",neutre
+"Le café est rapide et fiable, je recommande.",positif
+"Le livre est inacceptable mais est parfait, à voir avec le temps.",neutre
+Le service est correct sans plus pour le prix.,neutre
+"Le film est parfait mais m'a beaucoup déçu, je recommande.",neutre
+Le livre bugue sans arrêt.,negatif
+"La livraison est moyen, à voir avec le temps.",neutre
+"Le livre m'a beaucoup plu, merci à l'équipe.",positif
+"Le café est de mauvaise qualité, je ne reviendrai pas.",negatif
+Le café ne m'a ni plu ni déplu pour le prix.,neutre
+Le film est rapide et fiable pour le prix.,positif
+"Le produit est de mauvaise qualité, merci à l'équipe.",negatif
+Le support est rapide et fiable pour le prix.,positif
+"L'application est inacceptable, je ne reviendrai pas.",negatif
+"Le support tient ses promesses sans surprise, je recommande.",neutre
+"Le restaurant est excellent, je ne reviendrai pas.",positif
+"Le produit est inacceptable mais est très agréable, je recommande.",neutre
+L'application est dans la moyenne.,neutre
+"Le film est rapide et fiable, je ne reviendrai pas.",positif
+"Le service est de mauvaise qualité, je recommande.",negatif
+"Le café est correct sans plus, merci à l'équipe.",neutre
+"Le café dépasse mes attentes, à voir avec le temps.",positif
+Le support bugue sans arrêt pour le prix.,negatif
+Le film ne m'a ni plu ni déplu malgré quelques détails.,neutre
+"Le café dépasse mes attentes, je recommande.",positif
+"Le film ne fonctionne pas bien mais est parfait, à voir avec le temps.",neutre
+"Le film est moyen, merci à l'équipe.",neutre
+"Le livre m'a beaucoup plu, je recommande.",positif
+"Le service est inacceptable, à voir avec le temps.",negatif
+Le service est dans la moyenne.,neutre
+Le produit est excellent pour le prix.,positif
+"Le support est de mauvaise qualité, à voir avec le temps.",negatif
+"Le restaurant est dans la moyenne, je ne reviendrai pas.",neutre
+Le support est décevant mais est parfait pour le prix.,neutre
+"L'application est parfait mais est décevant, merci à l'équipe.",neutre
+"Le service est décevant mais m'a beaucoup plu, je recommande.",neutre
+"Le produit est moyen, je recommande.",neutre
+"Le livre est très agréable mais est de mauvaise qualité, merci à l'équipe.",neutre
+"Le produit est excellent mais ne fonctionne pas bien, je ne reviendrai pas.",neutre
+"Le café est de mauvaise qualité, merci à l'équipe.",negatif
+L'application ne fonctionne pas bien.,negatif
+Le café est correct sans plus pour le prix.,neutre
+Le café m'a beaucoup plu mais est de mauvaise qualité pour le prix.,neutre
+Le restaurant ne fonctionne pas bien.,negatif
+Le service est dans la moyenne pour le prix.,neutre
+Le livre dépasse mes attentes.,positif
+"Le livre est très lent mais est parfait, merci à l'équipe.",neutre
+Le café est impeccable pour le prix.,positif
+"Le livre est inacceptable, à voir avec le temps.",negatif
+"Le café tient ses promesses sans surprise, je ne reviendrai pas.",neutre
+L'application dépasse mes attentes pour le prix.,positif
+"Le livre m'a beaucoup déçu, je recommande.",negatif
+"Le café est dans la moyenne, merci à l'équipe.",neutre
+Le restaurant dépasse mes attentes.,positif
+"Le produit bugue sans arrêt mais dépasse mes attentes, à voir avec le temps.",neutre
+"Le restaurant ne m'a ni plu ni déplu, je ne reviendrai pas.",neutre
+Le support est très agréable mais est décevant malgré quelques détails.,neutre
+"L'application m'a beaucoup déçu, merci à l'équipe.",negatif
+"L'application est dans la moyenne, merci à l'équipe.",neutre
+"Le livre est excellent, à voir avec le temps.",positif
+"Le support est très lent, je recommande.",negatif
+"Le support ne m'a ni plu ni déplu, merci à l'équipe.",neutre
+"Le restaurant dépasse mes attentes, à voir avec le temps.",positif
+"Le film ne fonctionne pas bien, merci à l'équipe.",negatif
+"Le livre tient ses promesses sans surprise, je ne reviendrai pas.",neutre
+"Le support est très agréable mais ne fonctionne pas bien, je recommande.",neutre
+"La livraison bugue sans arrêt, merci à l'équipe.",negatif
+"Le livre est impeccable, je ne reviendrai pas.",positif
+L'hôtel est décevant mais est impeccable malgré quelques détails.,neutre
+"L'hôtel est décevant mais m'a beaucoup plu, je recommande.",neutre
+"Le support est moyen, merci à l'équipe.",neutre
+Le livre m'a beaucoup plu.,positif
+"Le support ne fonctionne pas bien, à voir avec le temps.",negatif
+Le produit tient ses promesses sans surprise.,neutre
+Le livre est rapide et fiable.,positif
+Le livre est inacceptable.,negatif
+"Le service est moyen, je recommande.",neutre
+"Le café est très agréable mais est décevant, je ne reviendrai pas.",neutre
+L'hôtel m'a beaucoup déçu pour le prix.,negatif
+"Le café ne m'a ni plu ni déplu, je recommande.",neutre
+"Le film dépasse mes attentes, à voir avec le temps.",positif
+"Le café m'a beaucoup déçu, à voir avec le temps.",negatif
+Le service est correct sans plus malgré quelques détails.,neutre
+"Le produit est décevant mais est très agréable, je recommande.",neutre
+"Le service est dans la moyenne, à voir avec le temps.",neutre
+"Le café est très agréable mais ne fonctionne pas bien, à voir avec le temps.",neutre
+"Le support est décevant, merci à l'équipe.",negatif
+"L'application ne m'a ni plu ni déplu, je ne reviendrai pas.",neutre
+"L'application est très agréable mais est inacceptable, à voir avec le temps.",neutre
+"Le produit est décevant, je ne reviendrai pas.",negatif
+"Le service tient ses promesses sans surprise, je recommande.",neutre
+"Le café dépasse mes attentes, merci à l'équipe.",positif
+Le livre ne fonctionne pas bien.,negatif
+"Le film ne m'a ni plu ni déplu, je ne reviendrai pas.",neutre
+"L'hôtel m'a beaucoup plu, à voir avec le temps.",positif
+"Le service m'a beaucoup déçu, à voir avec le temps.",negatif
+Le support est correct sans plus.,neutre
+"L'application m'a beaucoup plu, merci à l'équipe.",positif
+Le café est inacceptable.,negatif
+Le support est correct sans plus malgré quelques détails.,neutre
+"Le produit est rapide et fiable, à voir avec le temps.",positif
+"Le support est de mauvaise qualité, je recommande.",negatif
+Le livre est dans la moyenne.,neutre
+"Le restaurant est parfait, à voir avec le temps.",positif
+La livraison est de mauvaise qualité mais est parfait pour le prix.,neutre
+L'hôtel dépasse mes attentes.,positif
+"Le support bugue sans arrêt mais est rapide et fiable, je ne reviendrai pas.",neutre
+L'hôtel est correct sans plus pour le prix.,neutre
+"L'hôtel est très agréable, à voir avec le temps.",positif
+"L'hôtel est de mauvaise qualité, je ne reviendrai pas.",negatif
+Le livre est correct sans plus pour le prix.,neutre
+"L'application dépasse mes attentes, je ne reviendrai pas.",positif
+"Le livre est décevant, merci à l'équipe.",negatif
+Le café est moyen pour le prix.,neutre
+"Le produit m'a beaucoup plu, je ne reviendrai pas.",positif
+Le film bugue sans arrêt mais est excellent.,neutre
+Le livre est moyen.,neutre
+"Le livre est parfait mais ne fonctionne pas bien, merci à l'équipe.",neutre
+Le film est de mauvaise qualité pour le prix.,negatif
+"L'application ne m'a ni plu ni déplu, à voir avec le temps.",neutre
+"Le produit m'a beaucoup plu mais m'a beaucoup déçu, à voir avec le temps.",neutre
+Le produit bugue sans arrêt mais est impeccable pour le prix.,neutre
+Le support est parfait mais ne fonctionne pas bien pour le prix.,neutre
+Le café est de mauvaise qualité malgré quelques détails.,negatif
+"Le produit ne m'a ni plu ni déplu, à voir avec le temps.",neutre
+"L'hôtel ne fonctionne pas bien, à voir avec le temps.",negatif
+"L'application est moyen, merci à l'équipe.",neutre
+"Le café est impeccable mais est de mauvaise qualité, à voir avec le temps.",neutre
+"Le service est inacceptable, je ne reviendrai pas.",negatif
+"Le film est moyen, à voir avec le temps.",neutre
+Le livre m'a beaucoup plu mais ne fonctionne pas bien.,neutre
+La livraison est décevant pour le prix.,negatif
+"L'hôtel est correct sans plus, à voir avec le temps.",neutre
+"Le produit est très agréable, à voir avec le temps.",positif
+"La livraison ne fonctionne pas bien, à voir avec le temps.",negatif
+Le restaurant est dans la moyenne malgré quelques détails.,neutre
+La livraison est parfait pour le prix.,positif
+"L'hôtel est inacceptable, à voir avec le temps.",negatif
+Le livre ne m'a ni plu ni déplu pour le prix.,neutre
+Le service est parfait mais est inacceptable malgré quelques détails.,neutre
+La livraison est correct sans plus pour le prix.,neutre
+"Le livre est excellent, je recommande.",positif
+"Le service ne fonctionne pas bien, je ne reviendrai pas.",negatif
+"Le produit m'a beaucoup déçu mais est impeccable, je recommande.",neutre
+Le film est moyen malgré quelques détails.,neutre
+Le livre est rapide et fiable mais est inacceptable malgré quelques détails.,neutre
+"Le support est décevant mais est impeccable, à voir avec le temps.",neutre
+"Le livre ne m'a ni plu ni déplu, je ne reviendrai pas.",neutre
