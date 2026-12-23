@@ -59,7 +59,6 @@ def main() -> None:
             sys.stdout = Filtre(original_stdout, journal)
             sys.stderr = Filtre(original_stderr, journal)
             from kfp import local
-
             from pipeline import pipeline_sentiment
 
             local.init(
