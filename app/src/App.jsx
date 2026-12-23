@@ -30,7 +30,9 @@ function App() {
   const [rows, setRows] = useState([])
   const [fileName, setFileName] = useState('')
   const [ragQuestion, setRagQuestion] = useState('')
-  const [ragResult, setRagResult] = useState(null)
+  const [ragTp, setRagTp] = useState('')
+  const [ragK, setRagK] = useState(4)
+  const [ragHistory, setRagHistory] = useState([])
   const fileInput = useRef(null)
 
   useEffect(() => {
@@ -155,24 +157,41 @@ function App() {
   }
 
   async function askCourse() {
-    if (ragQuestion.trim().length < 3) {
+    const question = ragQuestion.trim()
+    const selectedTp = ragTp.trim().toUpperCase()
+    if (question.length < 3) {
       setError('La question doit contenir au moins 3 caractères.')
-      setRagResult(null)
+      return
+    }
+    if (selectedTp && !/^TP\d+$/.test(selectedTp)) {
+      setError('Le filtre TP doit être au format TP7, ou rester vide pour tous les cours.')
       return
     }
 
     setLoading(true)
     setError('')
-    setRagResult(null)
     try {
       const response = await fetch(`${API_URL}/v1/rag/ask`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: ragQuestion }),
+        body: JSON.stringify({
+          question,
+          k: ragK,
+          tp: selectedTp || null,
+        }),
       })
       const payload = await response.json()
       if (!response.ok) throw new Error(payload.detail || 'Erreur du service RAG')
-      setRagResult(payload)
+      const createdAt = new Date()
+      setRagHistory((current) => [{
+        id: createdAt.getTime(),
+        question,
+        response: payload,
+        time: createdAt.toLocaleTimeString('fr-FR', {
+          hour: '2-digit',
+          minute: '2-digit',
+        }),
+      }, ...current])
     } catch (requestError) {
       setError(requestError.message === 'Failed to fetch'
         ? 'API injoignable. Lancez d’abord le serveur FastAPI.'
@@ -180,6 +199,11 @@ function App() {
     } finally {
       setLoading(false)
     }
+  }
+
+  function clearRagHistory() {
+    setRagHistory([])
+    setError('')
   }
 
   function loadCsv(file) {
@@ -260,6 +284,39 @@ function App() {
             <span>03</span> Assistant RAG
           </button>
         </nav>
+        {tab === 'course' && (
+          <section className="assistant-options" aria-label="Options de l’assistant">
+            <h2>Options de l’assistant</h2>
+            <label htmlFor="rag-tp">Limiter à un TP (ex. TP7), vide = tous</label>
+            <input
+              id="rag-tp"
+              type="text"
+              value={ragTp}
+              onChange={(event) => setRagTp(event.target.value)}
+              placeholder="TP7"
+              autoComplete="off"
+            />
+            <label htmlFor="rag-k">Nombre de passages (k)</label>
+            <div className="rag-k-control">
+              <output htmlFor="rag-k">{ragK}</output>
+              <input
+                id="rag-k"
+                type="range"
+                min="1"
+                max="8"
+                step="1"
+                value={ragK}
+                onChange={(event) => setRagK(Number(event.target.value))}
+              />
+              <div><span>1</span><span>8</span></div>
+            </div>
+            {ragHistory.length > 0 && (
+              <button className="clear-history" onClick={clearRagHistory}>
+                Effacer l’historique
+              </button>
+            )}
+          </section>
+        )}
         <details className="service-addresses">
           <summary><span>URL</span> Adresses des services</summary>
           <div className="service-address-list">
@@ -516,35 +573,93 @@ function App() {
             </div>
 
             {error && <div className="alert error">{error}</div>}
-            {ragResult && (
-              <div className="rag-answer">
-                <div className={`result ${ragResult.answer.hors_corpus ? 'indetermine' : 'positive'}`}>
-                  <div>
-                    <span>{ragResult.answer.hors_corpus ? 'Réponse non étayée par le cours' : 'Réponse'}</span>
-                    <strong>{ragResult.answer.reponse}</strong>
-                  </div>
-                  <div className="confidence">
-                    <span>Confiance</span>
-                    <strong>{Math.round(ragResult.answer.confiance * 100)}%</strong>
-                  </div>
-                </div>
-                {ragResult.answer.citations.length > 0 && (
-                  <section className="citations">
-                    <h2>Citations</h2>
-                    {ragResult.answer.citations.map((citation, index) => (
-                      <blockquote key={`${citation.source}-${index}`}>
-                        <p>« {citation.extrait} »</p>
-                        <cite>{citation.source} · {citation.section}</cite>
-                      </blockquote>
-                    ))}
-                  </section>
-                )}
-                {ragResult.sources.length > 0 && (
-                  <p className="source-note">
-                    {ragResult.sources.length} passage(s) consulté(s)
-                    {ragResult.llm_appele ? ` · modèle interrogé en ${ragResult.latence_s ?? '?'} s` : ' · réponse sans appel au modèle'}
-                  </p>
-                )}
+            {ragHistory.length === 0 ? (
+              <p className="rag-empty">Les réponses et citations vérifiées apparaîtront ici.</p>
+            ) : (
+              <div className="rag-history">
+                {ragHistory.map(({ id, question, response, time }) => (
+                  <article className="rag-history-entry" key={id}>
+                    <div className="rag-history-question">
+                      <span>Question · {time}</span>
+                      <p>{question}</p>
+                    </div>
+                    <div className="rag-metrics">
+                      <div>
+                        <span>Abstention</span>
+                        <strong>{response.answer.hors_corpus ? 'Oui' : 'Non'}</strong>
+                      </div>
+                      <div>
+                        <span>Modèle appelé</span>
+                        <strong>{response.llm_appele ? 'Oui' : 'Non'}</strong>
+                      </div>
+                      <div>
+                        <span>Citations rejetées</span>
+                        <strong>{response.citations_rejetees}</strong>
+                      </div>
+                      <div>
+                        <span>Latence</span>
+                        <strong>
+                          {response.latence_s == null ? '—' : `${response.latence_s.toFixed(1)} s`}
+                        </strong>
+                      </div>
+                    </div>
+                    <p className="confidence-note">
+                      Confiance déclarée par le modèle : {response.answer.confiance.toFixed(2)}
+                      {' '}(une valeur donnée par le modèle, pas une mesure).
+                    </p>
+                    <div className={`result ${response.answer.hors_corpus ? 'indetermine' : 'positive'}`}>
+                      <div>
+                        <span>{response.answer.hors_corpus ? 'Réponse non étayée par le cours' : 'Réponse'}</span>
+                        <strong>{response.answer.reponse}</strong>
+                      </div>
+                      <div className="confidence">
+                        <span>Confiance</span>
+                        <strong>{Math.round(response.answer.confiance * 100)}%</strong>
+                      </div>
+                    </div>
+                    <section className="citations">
+                      <h2>Citations vérifiées par le code ({response.answer.citations.length})</h2>
+                      {response.answer.citations.length === 0 ? (
+                        <p className="rag-empty">Aucune citation.</p>
+                      ) : (
+                        response.answer.citations.map((citation, index) => (
+                          <blockquote key={`${citation.source}-${index}`}>
+                            <p>« {citation.extrait} »</p>
+                            <cite>{citation.source} · {citation.section}</cite>
+                          </blockquote>
+                        ))
+                      )}
+                    </section>
+                    <section className="retrieved-passages">
+                      <h2>Passages retrouvés ({response.sources.length})</h2>
+                      {response.sources.length === 0 ? (
+                        <p className="rag-empty">Aucun passage retrouvé.</p>
+                      ) : (
+                        <div className="table-wrap">
+                          <table>
+                            <thead>
+                              <tr><th>Source</th><th>Section</th><th>Score</th></tr>
+                            </thead>
+                            <tbody>
+                              {response.sources.map((source, index) => (
+                                <tr key={`${source.source}-${source.section}-${index}`}>
+                                  <td>{source.source}</td>
+                                  <td>{source.section}</td>
+                                  <td>
+                                    <div className="rag-score">
+                                      <span style={{ width: `${Math.min(1, Math.max(0, source.score)) * 100}%` }} />
+                                      <strong>{source.score.toFixed(2)}</strong>
+                                    </div>
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      )}
+                    </section>
+                  </article>
+                ))}
               </div>
             )}
           </div>

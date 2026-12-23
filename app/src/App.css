@@ -13,6 +13,7 @@
   display: flex;
   height: 100vh;
   flex-direction: column;
+  overflow-y: auto;
   padding: 28px 18px 20px;
   border-right: 1px solid #e7eaf1;
   background: #f1f3f8;
@@ -157,6 +158,85 @@
 .service-address-list a:hover strong { color: #11766d; }
 .service-address-list strong { font-size: 10px; }
 .service-address-list small { color: #8b95a5; font-size: 9px; overflow-wrap: anywhere; }
+
+.assistant-options {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 14px 12px;
+  border: 1px solid #e1e5ee;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.assistant-options h2 {
+  margin: 0 0 2px;
+  color: #30394b;
+  font-size: 12px;
+}
+
+.assistant-options > label {
+  color: #687187;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.assistant-options > input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 9px;
+  border: 1px solid #dfe5eb;
+  border-radius: 7px;
+  color: #30394b;
+  background: #fbfcfe;
+  font-size: 12px;
+}
+
+.assistant-options > input:focus,
+.rag-k-control input:focus-visible {
+  outline: 3px solid rgba(22, 141, 130, 0.18);
+  border-color: #67b7ad;
+}
+
+.rag-k-control {
+  display: grid;
+  gap: 5px;
+}
+
+.rag-k-control output {
+  color: #11766d;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.rag-k-control input {
+  width: 100%;
+  margin: 3px 0;
+  accent-color: #168d82;
+}
+
+.rag-k-control > div {
+  display: flex;
+  justify-content: space-between;
+  color: #98a1b0;
+  font-size: 10px;
+}
+
+.clear-history {
+  padding: 8px 9px;
+  border: 1px solid #f1c7cc;
+  border-radius: 7px;
+  color: #a63d4d;
+  background: #fff7f7;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.clear-history:hover {
+  border-color: #e6aab2;
+  background: #fff0f1;
+}
 
 .main-area {
   min-width: 0;
@@ -306,12 +386,93 @@ textarea::placeholder { color: #adb3c0; }
 .result strong { color: #30394b; }
 .confidence { text-align: right; }
 
-.rag-answer { margin-top: 16px; }
-.rag-answer .result { margin-top: 0; }
-.rag-answer .result strong { font-weight: 600; line-height: 1.55; }
+.rag-empty {
+  margin: 20px 0 0;
+  color: #9299a8;
+  font-size: 12px;
+}
+
+.rag-history {
+  display: grid;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.rag-history-entry {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #e7e9f0;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.rag-history-question {
+  padding-bottom: 14px;
+  border-bottom: 1px solid #eef0f4;
+}
+
+.rag-history-question span {
+  color: #8a92a2;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.rag-history-question p {
+  margin: 6px 0 0;
+  color: #30394b;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.rag-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.rag-metrics > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px;
+  border: 1px solid #e7e9f0;
+  border-radius: 8px;
+  background: #fafbfe;
+}
+
+.rag-metrics span {
+  color: #8a92a2;
+  font-size: 10px;
+}
+
+.rag-metrics strong {
+  color: #30394b;
+  font-size: 13px;
+}
+
+.confidence-note {
+  margin: 12px 0;
+  color: #858da0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.rag-history-entry .result {
+  margin-top: 0;
+}
+
+.rag-history-entry .result strong {
+  font-weight: 600;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
 
 .citations { margin-top: 20px; }
-.citations h2 {
+.citations h2,
+.retrieved-passages h2 {
   margin: 0 0 10px;
   color: #30394b;
   font-size: 14px;
@@ -329,6 +490,32 @@ textarea::placeholder { color: #adb3c0; }
 .citations blockquote p { margin: 0 0 6px; color: #384155; font-size: 13px; }
 .citations cite { color: #858da0; font-size: 11px; font-style: normal; }
 .source-note { margin: 12px 0 0; color: #8a92a2; font-size: 12px; }
+
+.retrieved-passages { margin-top: 20px; }
+
+.rag-score {
+  position: relative;
+  display: flex;
+  min-width: 72px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #f0f2f5;
+}
+
+.rag-score > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #d7efeb;
+}
+
+.rag-score strong {
+  position: relative;
+  padding: 3px 5px;
+  color: #30394b;
+  font-size: 10px;
+}
 
 .dropzone {
   width: 100%;
@@ -661,4 +848,6 @@ button:focus-visible {
   .interface-card { min-height: 175px; padding: 19px; }
   .panel { padding: 18px; }
   .summary { grid-template-columns: 1fr; }
+  .rag-history-entry { padding: 13px; }
+  .rag-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
