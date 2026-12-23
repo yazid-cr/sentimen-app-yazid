@@ -3,6 +3,8 @@ import Papa from 'papaparse'
 import './App.css'
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
+const OLLAMA_URL = import.meta.env.VITE_OLLAMA_URL || 'http://127.0.0.1:11434'
+const MLFLOW_URL = import.meta.env.VITE_MLFLOW_URL || 'http://127.0.0.1:5000'
 
 const verdicts = {
   POSITIVE: 'Avis positif',
@@ -15,8 +17,16 @@ function App() {
   const [result, setResult] = useState(null)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
-  const [apiStatus, setApiStatus] = useState('Vérification...')
-  const [tab, setTab] = useState('single')
+  const [tab, setTab] = useState('home')
+  const [services, setServices] = useState({
+    sentiment: { status: 'checking', label: 'Vérification...', detail: 'Connexion en cours' },
+    rag: { status: 'checking', label: 'Vérification...', detail: 'Connexion en cours' },
+    ollama: { status: 'checking', label: 'Vérification...', detail: 'Connexion en cours' },
+    mlflow: { status: 'checking', label: 'Vérification...', detail: 'Connexion en cours' },
+  })
+  const [refreshCount, setRefreshCount] = useState(0)
+  const [checkingServices, setCheckingServices] = useState(true)
+  const [lastChecked, setLastChecked] = useState('')
   const [rows, setRows] = useState([])
   const [fileName, setFileName] = useState('')
   const [ragQuestion, setRagQuestion] = useState('')
@@ -24,14 +34,97 @@ function App() {
   const fileInput = useRef(null)
 
   useEffect(() => {
-    fetch(`${API_URL}/health`)
-      .then((response) => {
-        if (!response.ok) throw new Error()
-        return response.json()
-      })
-      .then((health) => setApiStatus(`API prête · ${health.model}`))
-      .catch(() => setApiStatus('API indisponible'))
-  }, [])
+    const controllers = []
+    let active = true
+
+    async function checkService(name, url, describe, readPayload = (response) => response.json()) {
+      const controller = new AbortController()
+      controllers.push(controller)
+      const timeout = setTimeout(() => controller.abort(), 20000)
+
+      try {
+        const response = await fetch(url, { signal: controller.signal })
+        const payload = await readPayload(response)
+        if (!response.ok) {
+          throw new Error(
+            (typeof payload === 'object' && payload?.detail) || `HTTP ${response.status}`,
+          )
+        }
+        if (active) {
+          setServices((current) => ({ ...current, [name]: describe(payload) }))
+        }
+      } catch (requestError) {
+        if (active) {
+          setServices((current) => ({
+            ...current,
+            [name]: {
+              status: 'unavailable',
+              label: requestError.name === 'AbortError' ? 'Délai dépassé' : 'Indisponible',
+              detail: name === 'mlflow'
+                ? 'Vérifiez que MLflow est lancé et accessible.'
+                : 'Vérifiez que le service est démarré.',
+            },
+          }))
+        }
+      } finally {
+        clearTimeout(timeout)
+      }
+    }
+
+    Promise.all([
+      checkService('sentiment', `${API_URL}/health`, (health) => ({
+        status: 'ready',
+        label: 'Modèle chargé',
+        detail: `Modèle ${health.model}`,
+      })),
+      checkService('rag', `${API_URL}/v1/rag/stats`, (stats) => ({
+        status: stats.chunks > 0 ? 'ready' : 'warning',
+        label: stats.chunks > 0 ? `${stats.chunks} chunks indexés` : 'Index vide',
+        detail: `Modèle : ${stats.modele_llm} · local : ${stats.local ? 'oui' : 'non'}`,
+      })),
+      checkService('ollama', `${OLLAMA_URL}/api/tags`, (ollama) => {
+        const modelCount = Array.isArray(ollama.models) ? ollama.models.length : 0
+        const modelNames = Array.isArray(ollama.models)
+          ? ollama.models.map((model) => model.name).filter(Boolean)
+          : []
+        return {
+          status: modelCount > 0 ? 'ready' : 'warning',
+          label: modelCount > 0 ? `${modelCount} modèle(s) installé(s)` : 'Aucun modèle installé',
+          detail: modelNames.length > 0 ? `Modèles : ${modelNames.join(', ')}` : 'Téléchargez un modèle Ollama.',
+        }
+      }),
+      checkService('mlflow', `${API_URL}/health/mlflow`, () => ({
+        status: 'ready',
+        label: 'En marche',
+        detail: 'Serveur de suivi MLflow disponible.',
+      })),
+    ]).finally(() => {
+      if (active) {
+        setCheckingServices(false)
+        setLastChecked(new Date().toLocaleTimeString('fr-FR', {
+          hour: '2-digit',
+          minute: '2-digit',
+        }))
+      }
+    })
+
+    return () => {
+      active = false
+      controllers.forEach((controller) => controller.abort())
+    }
+  }, [refreshCount])
+
+  function refreshServices() {
+    setCheckingServices(true)
+    setServices((current) => ({
+      ...current,
+      sentiment: { status: 'checking', label: 'Vérification...', detail: 'Connexion en cours' },
+      rag: { status: 'checking', label: 'Vérification...', detail: 'Connexion en cours' },
+      ollama: { status: 'checking', label: 'Vérification...', detail: 'Connexion en cours' },
+      mlflow: { status: 'checking', label: 'Vérification...', detail: 'Connexion en cours' },
+    }))
+    setRefreshCount((current) => current + 1)
+  }
 
   async function analyze() {
     if (!text.trim()) {
@@ -147,40 +240,173 @@ function App() {
 
   return (
     <main className="app-shell">
-      <header className="topbar">
+      <aside className="sidebar">
         <div className="brand">
           <span className="brand-mark">S</span>
           <div>
-            <strong>Sentiment</strong>
-            <span>Analyse client</span>
+            <strong>Sentiment App</strong>
+            <span>Analyse des avis clients</span>
           </div>
         </div>
-        <div className={`api-status ${apiStatus.includes('prête') ? 'ready' : ''}`}>
-          <span />
-          {apiStatus}
-        </div>
-      </header>
-
-      <section className="workspace">
-        <div className="heading">
-          <p className="eyebrow">Analyse automatisée</p>
-          <h1>Analysez vos avis clients</h1>
-          <p>Identifiez les avis positifs, négatifs ou incertains en quelques secondes.</p>
-        </div>
-
-        <div className="tabs" role="tablist">
-          <button className={tab === 'single' ? 'active' : ''} onClick={() => setTab('single')}>
-            Un avis
+        <p className="sidebar-label">Navigation</p>
+        <nav className="sidebar-nav" aria-label="Navigation principale">
+          <button className={tab === 'home' ? 'active' : ''} onClick={() => setTab('home')}>
+            <span>01</span> Accueil
           </button>
-          <button className={tab === 'batch' ? 'active' : ''} onClick={() => setTab('batch')}>
-            Fichier CSV
+          <button className={tab === 'single' ? 'active' : ''} onClick={() => setTab('single')}>
+            <span>02</span> Sentiment
           </button>
           <button className={tab === 'course' ? 'active' : ''} onClick={() => setTab('course')}>
-            Interroger le cours
+            <span>03</span> Assistant RAG
           </button>
-        </div>
+        </nav>
+        <details className="service-addresses">
+          <summary><span>URL</span> Adresses des services</summary>
+          <div className="service-address-list">
+            <a href={`${API_URL}/health`} target="_blank" rel="noreferrer">
+              <strong>API sentiment</strong><small>{API_URL}/health</small>
+            </a>
+            <a href={`${API_URL}/v1/rag/stats`} target="_blank" rel="noreferrer">
+              <strong>API RAG</strong><small>{API_URL}/v1/rag/stats</small>
+            </a>
+            <a href={`${OLLAMA_URL}/api/tags`} target="_blank" rel="noreferrer">
+              <strong>Ollama</strong><small>{OLLAMA_URL}/api/tags</small>
+            </a>
+            <a href={`${MLFLOW_URL}/health`} target="_blank" rel="noreferrer">
+              <strong>MLflow</strong><small>{MLFLOW_URL}/health</small>
+            </a>
+          </div>
+        </details>
+      </aside>
 
-        {tab === 'single' ? (
+      <div className="main-area">
+        <section className="workspace">
+        {tab === 'home' ? (
+          <>
+            <header className="page-heading">
+              <p className="eyebrow">Accueil</p>
+              <h1>Tableau de bord sentiment-app</h1>
+              <p>
+                Deux interfaces sur la même API : l’analyse de sentiment (TP1 à TP6)
+                et l’assistant RAG qui répond sur le cours (TP7).
+              </p>
+            </header>
+
+            <section className="dashboard-section">
+              <div className="section-heading">
+                <div>
+                  <h2>État des services</h2>
+                  <p>Disponibilité des services utilisés par le projet.</p>
+                </div>
+                <div className="service-controls">
+                  {lastChecked && <span>Mis à jour à {lastChecked}</span>}
+                  <button
+                    className="refresh-button"
+                    onClick={refreshServices}
+                    disabled={checkingServices}
+                  >
+                    {checkingServices ? 'Vérification...' : 'Actualiser'}
+                  </button>
+                </div>
+              </div>
+
+              <div className="service-grid">
+                {[
+                  {
+                    id: 'sentiment',
+                    title: 'API sentiment',
+                    base: API_URL,
+                    path: '/health',
+                  },
+                  {
+                    id: 'rag',
+                    title: 'API RAG',
+                    base: API_URL,
+                    path: '/v1/rag/stats',
+                  },
+                  {
+                    id: 'ollama',
+                    title: 'Ollama',
+                    base: OLLAMA_URL,
+                    path: '/api/tags',
+                  },
+                  {
+                    id: 'mlflow',
+                    title: 'MLflow',
+                    base: MLFLOW_URL,
+                    path: '/health',
+                  },
+                ].map((service) => (
+                  <article className="service-card" key={service.id}>
+                    <div className="service-card-heading">
+                      <h3>{service.title}</h3>
+                    </div>
+                    <p className="service-endpoint">
+                      <a href={`${service.base}${service.path}`} target="_blank" rel="noreferrer">
+                        {service.base.replace('127.0.0.1', 'localhost')}
+                      </a>
+                      {' · GET '}
+                      {service.path}
+                    </p>
+                    <div className={`service-state ${services[service.id].status}`}>
+                      <span aria-hidden="true">
+                        {services[service.id].status === 'ready'
+                          ? '✓'
+                          : services[service.id].status === 'checking' ? '…' : '!'}
+                      </span>
+                      {services[service.id].label}
+                    </div>
+                    <p className="service-detail">{services[service.id].detail}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section className="dashboard-section">
+              <div className="section-heading">
+                <div>
+                  <h2>Les deux interfaces</h2>
+                  <p>Choisissez l’outil adapté à votre besoin.</p>
+                </div>
+              </div>
+              <div className="interface-grid">
+                <article className="interface-card sentiment-interface">
+                  <h3>Analyse de sentiment <span aria-hidden="true">↗</span></h3>
+                  <p>
+                    Un avis ou un fichier CSV d’avis : verdict positif, négatif
+                    ou indéterminé, avec la confiance du modèle.
+                  </p>
+                  <div className="interface-actions">
+                    <button className="interface-link" onClick={() => setTab('single')}>
+                      → Ouvrir l’analyse de sentiment
+                    </button>
+                    <button className="interface-link" onClick={() => setTab('batch')}>
+                      → Importer un fichier CSV
+                    </button>
+                  </div>
+                </article>
+                <article className="interface-card rag-interface">
+                  <h3>Assistant RAG du cours <span aria-hidden="true">↗</span></h3>
+                  <p>
+                    Une question sur le cours : réponse citée ou abstention,
+                    avec les passages retrouvés et les citations vérifiées par le code.
+                  </p>
+                  <div className="interface-actions">
+                    <button className="interface-link" onClick={() => setTab('course')}>
+                      → Ouvrir l’assistant RAG
+                    </button>
+                  </div>
+                </article>
+              </div>
+            </section>
+          </>
+        ) : tab === 'single' ? (
+          <>
+            <header className="page-heading">
+              <p className="eyebrow">Analyse automatisée</p>
+              <h1>Analyse de sentiment</h1>
+              <p>Identifiez le sentiment d’un avis client et consultez son score de confiance.</p>
+            </header>
           <div className="panel">
             <label htmlFor="review">Avis client</label>
             <textarea
@@ -211,7 +437,14 @@ function App() {
               </div>
             )}
           </div>
+          </>
         ) : tab === 'batch' ? (
+          <>
+            <header className="page-heading">
+              <p className="eyebrow">Analyse automatisée</p>
+              <h1>Analyse d’un fichier CSV</h1>
+              <p>Importez plusieurs avis, analysez-les et téléchargez les résultats.</p>
+            </header>
           <div className="panel">
             <input
               ref={fileInput}
@@ -258,7 +491,14 @@ function App() {
               </>
             )}
           </div>
+          </>
         ) : (
+          <>
+            <header className="page-heading">
+              <p className="eyebrow">Assistant RAG</p>
+              <h1>Assistant RAG du cours</h1>
+              <p>Interrogez les documents du cours et consultez les citations.</p>
+            </header>
           <div className="panel">
             <label htmlFor="course-question">Votre question sur le cours</label>
             <textarea
@@ -308,8 +548,10 @@ function App() {
               </div>
             )}
           </div>
+          </>
         )}
-      </section>
+        </section>
+      </div>
     </main>
   )
 }

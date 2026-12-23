@@ -88,10 +88,12 @@ npm install
 npm run dev
 ```
 
-L'interface React/Vite appelle l'API sur `http://127.0.0.1:8000`, permet de
-classer un avis ou un CSV contenant une colonne `text`, affiche le verdict,
-la confiance et le résumé, puis télécharge les résultats. L'adresse API peut
-être définie via `VITE_API_URL` dans l'environnement React.
+L'interface React/Vite appelle l'API sur `http://127.0.0.1:8000`. Sa page
+d'accueil présente l'état de l'API de sentiment, de l'API RAG, d'Ollama et de
+MLflow, puis donne accès à l'analyse d'un avis, au traitement CSV et à
+l'assistant RAG du cours. Les résultats CSV sont téléchargeables. Les adresses
+peuvent être définies par `VITE_API_URL`, `VITE_OLLAMA_URL` et
+`VITE_MLFLOW_URL`.
 
 ## TP7 : interroger le cours avec un RAG local
 

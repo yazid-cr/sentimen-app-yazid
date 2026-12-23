@@ -9,6 +9,7 @@ services:
     env_file: .env
     environment:
       SENTIMENT_MODELE: /models/sentiment.joblib
+      MLFLOW_HEALTH_URL: http://mlflow:5000/health
       UVICORN_LOG_LEVEL: ${UVICORN_LOG_LEVEL:-info}
     ports:
       - "${API_PORT:-8000}:8000"

@@ -1,6 +1,9 @@
 """Tests du contrat HTTP, des limites et de l'abstention."""
 from __future__ import annotations
 
+from unittest.mock import MagicMock
+from urllib.error import URLError
+
 import pytest
 from fastapi.testclient import TestClient
 from hypothesis import given
@@ -24,6 +27,32 @@ def test_health_reports_the_model():
         "model": "tfidf-logreg",
         "artifact": "models/sentiment.joblib",
     }
+
+
+def test_mlflow_health_reports_ready(monkeypatch):
+    response = MagicMock()
+    response.status = 200
+    response.__enter__.return_value = response
+    monkeypatch.setattr("api.main.urlopen", lambda *_args, **_kwargs: response)
+
+    with TestClient(app) as client:
+        result = client.get("/health/mlflow")
+
+    assert result.status_code == 200
+    assert result.json() == {"status": "ok"}
+
+
+def test_mlflow_health_reports_unavailable(monkeypatch):
+    def raise_unreachable(*_args, **_kwargs):
+        raise URLError("unreachable")
+
+    monkeypatch.setattr("api.main.urlopen", raise_unreachable)
+
+    with TestClient(app) as client:
+        result = client.get("/health/mlflow")
+
+    assert result.status_code == 503
+    assert result.json() == {"detail": "MLflow indisponible."}
 
 
 def test_prediction_returns_label_and_score():

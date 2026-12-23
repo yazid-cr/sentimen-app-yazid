@@ -1,8 +1,11 @@
 # Interface React
 
 Interface React/Vite de l'application d'analyse de sentiment et d'interrogation
-du cours. Elle consomme l'API FastAPI, définie par `VITE_API_URL` (par défaut
-`http://127.0.0.1:8000`).
+du cours. L'accueil affiche l'état de l'API de sentiment, de l'API RAG et
+d'Ollama et de MLflow, puis donne accès aux deux interfaces. L'API FastAPI est
+définie par `VITE_API_URL` (par défaut `http://127.0.0.1:8000`), Ollama par
+`VITE_OLLAMA_URL` (par défaut `http://127.0.0.1:11434`) et MLflow par
+`VITE_MLFLOW_URL` (par défaut `http://127.0.0.1:5000`).
 
 ```powershell
 npm install

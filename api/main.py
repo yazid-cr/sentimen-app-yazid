@@ -1,8 +1,11 @@
 """Points d'entrée HTTP du service de prédiction."""
 from __future__ import annotations
 
+import os
 from contextlib import asynccontextmanager
 from typing import AsyncIterator
+from urllib.error import URLError
+from urllib.request import urlopen
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -60,6 +63,18 @@ def health(request: Request) -> HealthResponse:
         model="tfidf-logreg",
         artifact="models/sentiment.joblib",
     )
+
+
+@app.get("/health/mlflow")
+def mlflow_health() -> dict[str, str]:
+    url = os.getenv("MLFLOW_HEALTH_URL", "http://127.0.0.1:5000/health")
+    try:
+        with urlopen(url, timeout=3) as response:
+            if response.status != 200:
+                raise HTTPException(status_code=503, detail="MLflow indisponible.")
+    except (OSError, URLError) as error:
+        raise HTTPException(status_code=503, detail="MLflow indisponible.") from error
+    return {"status": "ok"}
 
 
 @app.post("/predict", response_model=PredictionResponse)
