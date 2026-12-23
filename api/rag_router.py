@@ -28,6 +28,10 @@ class AskResponse(BaseModel):
     latence_s: float | None = None
 
 
+class IngestRequest(BaseModel):
+    vider: bool = False
+
+
 def get_rag(request: Request) -> Any:
     rag = getattr(request.app.state, "rag", None)
     if rag is not None:
@@ -83,11 +87,20 @@ def ask(req: AskRequest, request: Request) -> AskResponse:
 
 
 @router.post("/ingest")
-def ingest(request: Request) -> dict[str, Any]:
+def ingest(
+    request: Request,
+    body: IngestRequest | None = None,
+) -> dict[str, Any]:
     from rag.ingest import ingerer
+
     rag = get_rag(request)
-    bilan = ingerer(col=rag.retriever.col, emb=rag.retriever.emb)
-    return {"fichiers": bilan, "total": rag.retriever.col.count()}
+    collection = rag.retriever.col
+    if body is not None and body.vider:
+        ids = collection.get()["ids"]
+        if ids:
+            collection.delete(ids=ids)
+    bilan = ingerer(col=collection, emb=rag.retriever.emb)
+    return {"fichiers": bilan, "total": collection.count()}
 
 
 @router.get("/stats")

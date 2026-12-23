@@ -128,6 +128,49 @@ et [docs/TP7_MARCHE_A_SUIVRE.md](docs/TP7_MARCHE_A_SUIVRE.md); le
 python -m rag.eval --recherche
 ```
 
+### Interface RAG et gestion du corpus
+
+Après avoir installé les dépendances de `requirements-rag.txt`, téléchargé le
+modèle d'embedding et démarré Ollama, lancez l'API puis l'interface RAG dans
+deux terminaux distincts :
+
+```powershell
+uvicorn api.main:app --host 127.0.0.1 --port 8000
+python -m streamlit run ui\rag_app.py --server.address 127.0.0.1 --server.port 8502
+```
+
+L'interface est disponible sur <http://127.0.0.1:8502>. Elle permet de poser
+des questions au RAG, de consulter les citations vérifiées et de gérer les
+documents Markdown de `data/corpus/`. Gardez-la liée à `127.0.0.1` : la gestion
+du corpus écrit sur le disque local. Après une modification, l'index est
+reconstruit par l'API et les autres documents sont conservés.
+
+Le scénario d'intégration de l'interface se lance depuis la racine avec
+`python scripts\tester_rag_app.py --sans-llm`. Il ajoute et retire un document
+temporaire dans le corpus ; lancez-le seulement lorsque l'API et le modèle
+d'embedding sont disponibles.
+
+### Docker Compose (TP6)
+
+Le modèle d'analyse n'est pas inclus dans les images. S'il manque, générez-le
+avec `python src\train.py`. Préparez ensuite la configuration locale et lancez
+les services :
+
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+docker compose up -d --build --wait
+docker compose ps
+python scripts\smoke_test.py
+```
+
+L'interface Streamlit du TP6 est sur <http://localhost:8501> et l'API sur
+<http://localhost:8000/docs>. L'API monte `models/sentiment.joblib` en lecture
+seule sous `/models`; elle utilise `SENTIMENT_MODELE` pour son chemin dans le
+conteneur. Pour ajouter MLflow (facultatif), lancez
+`docker compose --profile tracking up -d mlflow`; son interface est sur
+<http://localhost:5000>. Arrêt : `docker compose down` (ajoutez `-v` seulement
+pour supprimer aussi les données du volume MLflow).
+
 ## Membres du binôme
 
 | Rôle | Nom | Identifiant GitHub | Courriel | Contribution |

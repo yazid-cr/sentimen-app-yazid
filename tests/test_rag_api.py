@@ -11,8 +11,19 @@ from rag.errors import RagGenerationError
 class FakeCollection:
     name = "cours"
 
+    def __init__(self) -> None:
+        self.ids = [f"existing-{n}" for n in range(139)]
+        self.deleted: list[str] = []
+
     def count(self) -> int:
-        return 139
+        return len(self.ids)
+
+    def get(self) -> dict[str, list[str]]:
+        return {"ids": self.ids.copy()}
+
+    def delete(self, *, ids: list[str]) -> None:
+        self.deleted.extend(ids)
+        self.ids = [item for item in self.ids if item not in ids]
 
 
 class FakeRag:
@@ -132,6 +143,25 @@ def test_ingest_route_reports_index_counts(monkeypatch):
         "fichiers": {"TP7.md": {"chunks": 2, "tronques": 0}},
         "total": 139,
     }
+
+
+def test_ingest_route_can_clear_the_index_before_rebuilding(monkeypatch):
+    collection = FakeCollection()
+    rag = FakeRag()
+    rag.retriever.col = collection
+    module = ModuleType("rag.ingest")
+    module.ingerer = lambda **_: {"TP7.md": {"chunks": 2, "tronques": 0}}
+    monkeypatch.setitem(sys.modules, "rag.ingest", module)
+    app = FastAPI()
+    app.include_router(router)
+    app.state.rag = rag
+
+    with TestClient(app) as client:
+        response = client.post("/v1/rag/ingest", json={"vider": True})
+
+    assert response.status_code == 200
+    assert len(collection.deleted) == 139
+    assert response.json()["total"] == 0
 
 
 def test_rag_is_initialized_lazily(monkeypatch):
